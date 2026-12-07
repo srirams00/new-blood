@@ -1,0 +1,32 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# LifeFlow local secrets, SQLite database & journal files
+database/.secret_key
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+tests/*.db
+tests/*.sqlite*
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs & temporary files
+logs/
+*.log
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

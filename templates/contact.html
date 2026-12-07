@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Contact Us — LifeFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="{{ url_for('pages.index_page') }}" class="brand-logo">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="LifeFlow logo" class="brand-logo-icon">
+        <span>Life<em>Flow</em></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('pages.index_page') }}" class="nav-link">Home</a></li>
+          <li><a href="{{ url_for('pages.search_page') }}" class="nav-link">Search Available Blood</a></li>
+          <li><a href="{{ url_for('pages.about_page') }}" class="nav-link">About</a></li>
+          <li><a href="{{ url_for('pages.contact_page') }}" class="nav-link active">Contact</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthActions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow">Get in Touch</span>
+        <h1>Contact LifeFlow Support</h1>
+        <p>
+          Questions about donor volunteering, blood request tracking, or campus awareness drives? Send a message to the administrator desk.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container two-col-layout">
+        <div class="card">
+          <h2 class="mb-2">Send a Message</h2>
+          <div id="contactSuccessAlert" class="alert alert-success mb-3 hidden" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div>Your message has been saved and is now visible in the Admin Contact Messages module.</div>
+          </div>
+          <form id="contactForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="contactFullName" class="form-label">Full Name<span class="required-star">*</span></label>
+              <input type="text" id="contactFullName" name="fullName" class="form-control" placeholder="e.g. Priya Nair" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail" class="form-label">Email Address<span class="required-star">*</span></label>
+              <input type="email" id="contactEmail" name="email" class="form-control" placeholder="name@example.org" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactPhone" class="form-label">Phone Number<span class="required-star">*</span></label>
+              <input type="tel" id="contactPhone" name="phone" class="form-control" placeholder="+91 98000 00000" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject" class="form-label">Subject<span class="required-star">*</span></label>
+              <input type="text" id="contactSubject" name="subject" class="form-control" placeholder="How can we help?" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group full-width">
+              <label for="contactMessage" class="form-label">Message<span class="required-star">*</span></label>
+              <textarea id="contactMessage" name="message" class="form-textarea" placeholder="Write your inquiry or coordination details here..." required></textarea>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h2 class="mb-2">Coordination Desk Information</h2>
+          <p>
+            For urgent hospital blood requirements, please register or sign in as a user and submit a formal Blood Request so administrators can prioritize it immediately.
+          </p>
+          <div class="contact-info-list mt-3">
+            <div class="contact-info-row">
+              <div class="contact-info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <div class="fw-700">Email Support</div>
+                <div class="text-muted">support@lifeflow.local</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <div class="contact-info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div>
+                <div class="fw-700">Coordination Helpline</div>
+                <div class="text-muted">+91 80 4000 1122</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <div class="contact-info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <div class="fw-700">Project Location</div>
+                <div class="text-muted">Bengaluru, Karnataka, India</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 LifeFlow Project. Python Flask &amp; SQLite Edition.</span>
+        <ul class="footer-links"><li><a href="{{ url_for('pages.index_page') }}">Back to Home</a></li></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Admin Login — LifeFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="{{ url_for('pages.index_page') }}" class="brand-logo">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="LifeFlow logo" class="brand-logo-icon">
+        <span>Life<em>Flow</em></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('pages.index_page') }}" class="nav-link">Home</a></li>
+          <li><a href="{{ url_for('pages.search_page') }}" class="nav-link">Search Available Blood</a></li>
+          <li><a href="{{ url_for('pages.about_page') }}" class="nav-link">About</a></li>
+          <li><a href="{{ url_for('pages.contact_page') }}" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthActions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <section class="auth-card" aria-labelledby="adminLoginHeading">
+      <div class="auth-header">
+        <div class="auth-icon auth-icon--admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h1 id="adminLoginHeading">Administrator Login</h1>
+        <p>Restricted coordination portal for managing blood records, requests, and donor outreach.</p>
+      </div>
+
+      <div class="alert alert-info mb-3" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <div>
+          Use the administrator email or username configured during setup (or via <code>python -m scripts.seed_admin</code>).
+        </div>
+      </div>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group mb-2">
+          <label for="adminUsername" class="form-label">Admin Email or Username<span class="required-star">*</span></label>
+          <input type="text" id="adminUsername" name="username" class="form-control" placeholder="admin@lifeflow.local" autocomplete="username" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="adminPassword" class="form-label">Password<span class="required-star">*</span></label>
+          <div class="input-with-action">
+            <input type="password" id="adminPassword" name="password" class="form-control" placeholder="Enter admin password" autocomplete="current-password" required>
+            <button type="button" class="input-action-btn" data-toggle-password="adminPassword" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <span class="form-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Login as Admin</button>
+      </form>
+
+      <div class="auth-footer">
+        Looking for the standard user portal? <a href="{{ url_for('pages.login_page') }}" class="fw-600">Go to User Login</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

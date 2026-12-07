@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Register Account — LifeFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="{{ url_for('pages.index_page') }}" class="brand-logo">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="LifeFlow logo" class="brand-logo-icon">
+        <span>Life<em>Flow</em></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('pages.index_page') }}" class="nav-link">Home</a></li>
+          <li><a href="{{ url_for('pages.search_page') }}" class="nav-link">Search Available Blood</a></li>
+          <li><a href="{{ url_for('pages.about_page') }}" class="nav-link">About</a></li>
+          <li><a href="{{ url_for('pages.contact_page') }}" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthActions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <section class="auth-card auth-card--wide" aria-labelledby="registerHeading">
+      <div class="auth-header">
+        <div class="auth-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+        </div>
+        <h1 id="registerHeading">Create Your LifeFlow Account</h1>
+        <p>One unified account lets you volunteer as a blood donor or submit blood requests anytime.</p>
+      </div>
+
+      <form id="registerForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="regFullName" class="form-label">Full Name<span class="required-star">*</span></label>
+          <input type="text" id="regFullName" name="fullName" class="form-control" placeholder="e.g. Aarav Mehta" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone" class="form-label">Phone Number<span class="required-star">*</span></label>
+          <input type="tel" id="regPhone" name="phone" class="form-control" placeholder="+91 98000 00000" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail" class="form-label">Email Address<span class="required-star">*</span></label>
+          <input type="email" id="regEmail" name="email" class="form-control" placeholder="you@example.org" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regBloodGroup" class="form-label">Blood Group<span class="required-star">*</span></label>
+          <select id="regBloodGroup" name="bloodGroup" class="form-select" required>
+            <option value="">Select blood group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A&minus;</option>
+            <option value="B+">B+</option>
+            <option value="B-">B&minus;</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB&minus;</option>
+            <option value="O+">O+</option>
+            <option value="O-">O&minus;</option>
+          </select>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="regAddress" class="form-label">Address<span class="required-star">*</span></label>
+          <input type="text" id="regAddress" name="address" class="form-control" placeholder="Street address / locality" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="regCity" class="form-label">City<span class="required-star">*</span></label>
+          <input type="text" id="regCity" name="city" class="form-control" placeholder="e.g. Bengaluru" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Password<span class="required-star">*</span></label>
+          <div class="input-with-action">
+            <input type="password" id="regPassword" name="password" class="form-control" placeholder="Min 8 chars, letter &amp; number" required>
+            <button type="button" class="input-action-btn" data-toggle-password="regPassword" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirmPassword" class="form-label">Confirm Password<span class="required-star">*</span></label>
+          <div class="input-with-action">
+            <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-control" placeholder="Re-enter password" required>
+            <button type="button" class="input-action-btn" data-toggle-password="regConfirmPassword" aria-label="Show confirm password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="checkbox-field">
+            <input type="checkbox" id="regWillingToDonate" name="willingToDonate" checked>
+            <span>I am willing to volunteer as a blood donor (administrators review and confirm potential donor availability separately).</span>
+          </label>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="checkbox-field">
+            <input type="checkbox" id="regAcceptTerms" name="acceptTerms" required>
+            <span>I agree to the LifeFlow terms and understand that LifeFlow is a coordination platform, not a certified blood bank.<span class="required-star">*</span></span>
+          </label>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group full-width">
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Register</button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        Already registered? <a href="{{ url_for('pages.login_page') }}" class="fw-600">Sign in to your account</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

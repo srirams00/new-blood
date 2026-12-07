@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>User Login — LifeFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="{{ url_for('pages.index_page') }}" class="brand-logo">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="LifeFlow logo" class="brand-logo-icon">
+        <span>Life<em>Flow</em></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('pages.index_page') }}" class="nav-link">Home</a></li>
+          <li><a href="{{ url_for('pages.search_page') }}" class="nav-link">Search Available Blood</a></li>
+          <li><a href="{{ url_for('pages.about_page') }}" class="nav-link">About</a></li>
+          <li><a href="{{ url_for('pages.contact_page') }}" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthActions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <section class="auth-card" aria-labelledby="userLoginHeading">
+      <div class="auth-header">
+        <div class="auth-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <h1 id="userLoginHeading">User Login</h1>
+        <p>Sign in with your unified LifeFlow account to donate or request blood.</p>
+      </div>
+
+      <div id="loginSuccessBanner" class="alert alert-success mb-3 hidden" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <div>Registration successful! You can now log in with your registered email and password.</div>
+      </div>
+
+      <form id="userLoginForm" novalidate>
+        <div class="form-group mb-2">
+          <label for="loginEmail" class="form-label">Email Address<span class="required-star">*</span></label>
+          <input type="email" id="loginEmail" name="email" class="form-control" placeholder="you@example.org" autocomplete="email" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="loginPassword" class="form-label">Password<span class="required-star">*</span></label>
+          <div class="input-with-action">
+            <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="input-action-btn" data-toggle-password="loginPassword" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <span class="form-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Login</button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account yet? <a href="{{ url_for('pages.register_page') }}" class="fw-600">Register here</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>User Dashboard — LifeFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body data-portal="user">
+  <div class="dashboard-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="dashboardSidebar" aria-label="User Navigation">
+      <div class="sidebar-header">
+        <a href="{{ url_for('pages.index_page') }}" class="brand-logo brand-logo--light">
+          <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="LifeFlow logo" class="brand-logo-icon">
+          <span class="sidebar-brand-text">Life<em>Flow</em></span>
+        </a>
+      </div>
+      <span class="sidebar-role-badge">User Portal</span>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('pages.user_dashboard_page') }}" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span class="sidebar-label">Dashboard</span>
+        </a>
+        <a href="{{ url_for('pages.search_page') }}" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span class="sidebar-label">Search Blood</span>
+        </a>
+        <a href="{{ url_for('pages.user_request_blood_page') }}" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          <span class="sidebar-label">Request Blood</span>
+        </a>
+        <a href="{{ url_for('pages.user_my_requests_page') }}" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span class="sidebar-label">My Requests</span>
+        </a>
+        <a href="{{ url_for('pages.user_profile_page') }}" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="sidebar-label">My Profile</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" data-logout-btn>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span class="sidebar-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <h1 class="topbar-title">User Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <div class="user-avatar" id="topbarUserAvatar">U</div>
+            <span class="user-pill-name" id="topbarUserName">User</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="card mb-3">
+          <h2 id="userWelcomeTitle" class="mb-1">Welcome back</h2>
+          <p class="mb-0">Manage your blood requests, track administrator responses, or update your voluntary donor willingness from one place.</p>
+        </div>
+
+        <section class="kpi-grid" aria-label="Request Summary">
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Blood Requests</div>
+              <div class="kpi-value" id="userStatTotal">0</div>
+            </div>
+            <div class="kpi-icon kpi-icon--slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Pending Requests</div>
+              <div class="kpi-value" id="userStatPending">0</div>
+            </div>
+            <div class="kpi-icon kpi-icon--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Approved Requests</div>
+              <div class="kpi-value" id="userStatApproved">0</div>
+            </div>
+            <div class="kpi-icon kpi-icon--green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Rejected Requests</div>
+              <div class="kpi-value" id="userStatRejected">0</div>
+            </div>
+            <div class="kpi-icon kpi-icon--red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Completed Requests</div>
+              <div class="kpi-value" id="userStatCompleted">0</div>
+            </div>
+            <div class="kpi-icon kpi-icon--blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+          </article>
+        </section>
+
+        <div class="dashboard-panels">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Recent Request Activity</h2>
+              <a href="{{ url_for('pages.user_my_requests_page') }}" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Request Code</th>
+                    <th>Group</th>
+                    <th>Hospital</th>
+                    <th>Required Date</th>
+                    <th>Urgency</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="userRecentRequestsTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Quick Actions</h2>
+            </div>
+            <div class="quick-actions-grid">
+              <a href="{{ url_for('pages.user_request_blood_page') }}" class="btn btn-primary">Submit Blood Request</a>
+              <a href="{{ url_for('pages.search_page') }}" class="btn btn-outline-primary">Search Blood</a>
+              <a href="{{ url_for('pages.user_my_requests_page') }}" class="btn btn-secondary">Track My Requests</a>
+              <a href="{{ url_for('pages.user_profile_page') }}" class="btn btn-secondary">Update Donor Status</a>
+            </div>
+            <div class="alert alert-info mt-3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <div>Status updates applied by the administrator are saved in SQLite and reflected automatically in <strong>My Requests</strong>.</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/requests.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/user.js') }}"></script>
+</body>
+</html>
